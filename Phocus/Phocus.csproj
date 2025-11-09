@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Configurations>Debug;Release;Development;Staging</Configurations>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='Debug'">
+		<EnvironmentName>Development</EnvironmentName>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)'=='Development'">
+		<EnvironmentName>Development</EnvironmentName>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)'=='Staging'">
+		<EnvironmentName>Staging</EnvironmentName>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)'=='Release'">
+		<EnvironmentName>Release</EnvironmentName>
+	</PropertyGroup>
+
+	<Target Name="CopyEnvironmentConfig" AfterTargets="AfterBuild">
+		<Message Text="Copying $(ProjectDir)appsettings.$(EnvironmentName).json to $(OutputPath)appsettings.json" Importance="High" />
+		<Copy SourceFiles="Configurations\appsettings.$(EnvironmentName).json" DestinationFiles="$(OutputPath)Configurations\appsettings.json" />
+		<Copy SourceFiles="Configurations\appsettings.$(EnvironmentName).json" DestinationFiles="$(OutputPath)appsettings.json" />
+	</Target>
+	<Target Name="PublishCopyEnvironmentConfig" AfterTargets="Publish">
+		<Message Text="Copying $(ProjectDir)appsettings.$(EnvironmentName).json to $(OutputPath)appsettings.json" Importance="High" />
+		<Copy SourceFiles="Configurations\appsettings.$(EnvironmentName).json" DestinationFiles="$(PublishDir)Configurations\appsettings.json" />
+		<Copy SourceFiles="Configurations\appsettings.$(EnvironmentName).json" DestinationFiles="$(PublishDir)appsettings.json" />
+	</Target>
+	<Target Name="CopyEnvironmentConfigForProject" BeforeTargets="BeforeBuild">
+		<Message Text="Copying $(ProjectDir)appsettings.$(EnvironmentName).json to $(ProjectDir)appsettings.json" Importance="High" />
+		<Copy SourceFiles="Configurations\appsettings.$(EnvironmentName).json" DestinationFiles="$(ProjectDir)Configurations\appsettings.json" />
+		<Copy SourceFiles="Configurations\appsettings.$(EnvironmentName).json" DestinationFiles="$(ProjectDir)appsettings.json" />
+	</Target>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.10" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.10" />
+		<PackageReference Include="Microsoft.AspNetCore.JsonPatch" Version="9.0.10" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.10" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.10" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Abstractions" Version="9.0.10" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.10">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.10" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.10" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.10">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Npgsql" Version="9.0.4" />
+		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.6" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Repository\Interfaces\" />
+		<Folder Include="Services\Middlewares\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Update="Configurations\appsettings.Development.json">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Content>
+		<Content Update="Configurations\appsettings.json">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Content>
+		<Content Update="Configurations\appsettings.Release.json">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Content>
+		<Content Update="Configurations\appsettings.Staging.json">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+</Project>
